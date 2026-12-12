@@ -37,7 +37,7 @@ station_c: morning, evening (night is idle)
 Other goals: finish plan/1, test with testing.pl, write the README.
 
 
-## 2026-12-11 [10:11 PM] CST
+## 2026-12-11 10:11 PM CST
 
 ### Session reflection
 
