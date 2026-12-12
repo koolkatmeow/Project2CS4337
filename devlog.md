@@ -37,3 +37,59 @@ station_c: morning, evening (night is idle)
 Other goals: finish plan/1, test with testing.pl, write the README.
 
 
+## 2026-12-11 [real time] CST
+
+### Session reflection
+
+Code written this session: I wrote assign/2, valid_counts/1,
+build_shift/3 and plan/1. I later
+replaced all of them (see "Rewrite" below).
+
+Test file attempt 1.: My first test file used made-up predicates
+(station/1, assigned/3) and redefined active_station/2. It didn't
+match the required predicates and would have overwritten my real code.
+I rewrote it as facts only.
+
+Error 1: file not found: `[project2].` gave "source_sink does not
+exist" because SWI-Prolog was running in a different folder.
+[How you fixed it.]
+
+Error 2: backslashes: `['D:\Computer Science\project2.pl']` gave
+"Unknown character escape". Backslash is an escape character in quoted
+atoms, so paths need forward slashes.
+
+Test result:`active_station(S, Sh)` returned 7 pairs: station_a
+(morning, evening, night), station_b (morning, night), station_c
+(morning, evening). The two idle pairs were missing, as intended.
+
+
+Rewrite: the first approach was too slow. My first plan/1 used
+assign/2 to give every employee any allowed slot, then valid_counts/1
+to check min and max at the end. This works on a tiny file, but it was
+checked against the provided sample inputs and never finished on
+sample 1 (26 employees), because the number of possible assignments
+is enormous and the counts were only checked after everything was
+assigned. I replaced it with a version that fills one station/shift
+at a time (fill/3 and pick/6), only tries crew sizes between the
+minimum and maximum, and stops early when the people left can't fit
+the remaining slots (feasible/2). The allowed/3 predicate from my
+first commit is still the core check. 
+
+
+What I learned:
+- A station counts as active if Prolog can't prove it is idle, so
+  nobody has to write a fact saying a station is active.
+- my small test file passed, but the sample inputs showed the code was too slow.
+- I tried to load my file with `['D:\Computer Science\project2.pl']`,
+  the way Windows writes paths, and got "Unknown character escape".
+  Inside quotes Prolog reads `\` as the start of an escape code, so
+  `\C` looked like a broken one. Using `/` fixed it. Next time I'll
+  write paths with forward slashes from the start.
+  
+Not finished / next session: 
+- [Run plan(P), no_work and double_work on the sample inputs and write
+  the results.]
+- Fill in the README name and confirm it runs on the cs1/cs2 machines.
+- Commit the new project2.pl, tests/test1.pl and README, and make sure
+  git status is clean before zipping.
+
