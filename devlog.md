@@ -89,7 +89,24 @@ What I learned:
 Not finished / next session: 
 - [Run plan(P), no_work and double_work on the sample inputs and write
   the results.]
-- Fill in the README name and confirm it runs on the cs1/cs2 machines.
+- Fill in the README and confirm it runs on the cs1/cs2 machines.
 - Commit the new project2.pl, tests/test1.pl and README, and make sure
   git status is clean before zipping.
 
+## 2026-12-11 10:35 PM CST
+
+### Session reflection
+- I am unable to confirm it runs on the cs1/cs2 machines as my login is failing.
+- Output for test 1: P = plan([workstation(1, [ulysses, bob]), workstation(2, [zoey, ximena, jack, harry, mira])], [workstation(1, [erica, tim]), workstation(2, [peter, larry, ginny, daniel, yusuf]), workstation(3, [frank])], [workstation(1, [walter, charlie]), workstation(2, [ophelia, venessa, sarah, ryan, quinn|…]), workstation(3, [iris])])
+- [1] 52 ?- use_module(library(solution_sequences)).
+true.
+
+[1] 53 ?- forall(limit(300, plan(P)), (\+ no_work(P,_), \+ double_work(P,_))).
+true.
+
+[1] 54 ?- forall(limit(300, plan(P)), (\+ works_at(P,_,ophelia,1), \+ works_at(P,_,ophelia,3), \+ works_at(P,night,daniel,_), \+ works_at(P,morning,_,3))).
+true.
+- FInished writing the README file
+
+#reflection
+I should have started earlier so I could consult the TA/Professor about testing on the cs1/cs2 server :(
