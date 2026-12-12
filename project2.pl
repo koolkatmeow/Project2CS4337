@@ -21,3 +21,10 @@ allowed(Employee, Station, Shift) :-
     active_station(Station, Shift),
     \+ avoid_workstation(Employee, Station),
     \+ avoid_shift(Employee, Shift).
+
+% Commit 2: assign each employee to exactly one allowed slot
+
+assign([], []).
+assign([E|Es], [a(E, Station, Shift)|As]) :-
+    allowed(E, Station, Shift),
+    assign(Es, As).
